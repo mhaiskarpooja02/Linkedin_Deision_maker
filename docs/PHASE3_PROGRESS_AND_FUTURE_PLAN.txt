@@ -1,0 +1,261 @@
+
+LINKEDIN DECISION MAKER DISCOVERY
+PHASE 3 PROJECT PROGRESS AND FUTURE PLAN
+============================================================
+
+1. PROJECT PURPOSE
+------------------
+
+This project is a standalone prototype for Phase 3 Decision Maker Discovery.
+
+Its purpose is to identify people associated with target companies,
+collect public professional information, consolidate research results,
+evaluate employment relationships, and shortlist relevant business
+decision-makers.
+
+The prototype is maintained separately from Buyer Discovery Lab.
+
+No integration changes will be made to Buyer Discovery Lab until
+the integration plan is reviewed and explicitly approved.
+
+2. PROJECT ARCHITECTURE
+-----------------------
+
+Current technology and components:
+
+- Python
+- FastAPI
+- SQLite
+- Apify research data
+- SearXNG-based search engine X-Ray research
+- HTML dashboard
+
+Main source files:
+
+- phase3_dashboard.py
+- phase3_database.py
+- consolidate_phase3.py
+- inspect_sources.py
+
+3. RESEARCH AND DATA COLLECTION
+-------------------------------
+
+Research activities established in the prototype:
+
+- Company-based professional profile research.
+- Apify-based employee research data import.
+- Search engine X-Ray research.
+- Collection of public profile URLs and available professional details.
+- Consolidation of records from multiple research sources.
+
+Research evidence is retained separately from the contact records.
+
+Research data must not be treated as verified employment information
+without appropriate supporting evidence.
+
+4. DATA CONSOLIDATION
+--------------------
+
+The prototype includes a consolidation process intended to:
+
+- Combine records from different research sources.
+- Normalize candidate information.
+- Identify duplicate profile records.
+- Retain relevant source information.
+- Organize potential decision-makers for review.
+
+Identity and employment classification require evidence-based validation.
+
+Uncertain candidates should be retained for review rather than
+automatically deleted.
+
+5. DATABASE IMPLEMENTATION
+--------------------------
+
+A local SQLite database has been established.
+
+The current database contains six tables:
+
+1. companies
+2. phase3_company_runs
+3. contacts
+4. employment_history
+5. contact_evidence
+6. communication_history
+
+The database import previously completed with the following
+reported record counts:
+
+- Companies: 1
+- Company runs: 1
+- Contacts: 48
+- Employment history: 2
+- Contact evidence: 110
+- Communication history: 0
+
+These figures describe the previously reported prototype import.
+They are not guaranteed to represent the latest local database state.
+
+6. DASHBOARD DEVELOPMENT
+------------------------
+
+A standalone FastAPI dashboard has been developed.
+
+The dashboard is intended to support:
+
+- Display of shortlisted candidates.
+- Search and review of contact information.
+- Visibility of professional details.
+- Manual candidate review.
+- Access to supporting information stored in SQLite.
+
+The dashboard is separate from the main Buyer Discovery Lab application.
+
+7. CURRENT CANDIDATE REVIEW
+---------------------------
+
+The prototype research included candidates associated with BERTA.
+
+The following names appeared in the working review shortlist:
+
+- Iryna Savchuk
+- Vitaliy Senkiv
+- Anastasia Strelkova
+- Denys Dmytriiev
+- Nataliia Hrynchuk
+- Tetiana Markhevka
+- Ulyana Kyrychuk
+
+These names represent research candidates, not a final verified
+employee list.
+
+Employment relationships, identity, current roles and relevance
+must be confirmed using credible evidence.
+
+A profile URL or search result alone does not prove identity or
+current employment.
+
+8. COMPLETED PROJECT MILESTONES
+-------------------------------
+
+The following development milestones have been established:
+
+- Standalone Phase 3 project folder created.
+- Python source files organized in a separate Git publishing folder.
+- Git repository initialized.
+- GitHub remote configured.
+- Local and remote Git histories combined.
+- Initial project source checkpoint committed.
+- Source files pushed or synchronized with GitHub.
+- Database structure extracted from the local SQLite database.
+- Documentation and schema publishing planned.
+
+9. WORK CURRENTLY UNDER DOCUMENTATION
+--------------------------------------
+
+The following items are being documented:
+
+- Project overview and setup instructions.
+- Database schema and table relationships.
+- Project progress and future development.
+- Candidate filtering logic.
+- Identity verification rules.
+- Employment classification rules.
+- Duplicate detection rules.
+- Future Buyer Discovery Lab integration design.
+
+10. PENDING DEVELOPMENT
+-----------------------
+
+A. Identity verification
+
+- Confirm that the professional profile belongs to the intended person.
+- Normalize professional profile URLs.
+- Resolve conflicting identity information.
+- Keep uncertain identities in manual review.
+
+B. Employment verification
+
+- Distinguish current employees from former employees.
+- Identify unsupported or ambiguous employment claims.
+- Retain employment dates and source evidence.
+- Avoid classifying an employee based only on an empty end date.
+
+C. Candidate relevance
+
+- Evaluate procurement and purchasing responsibilities.
+- Identify import, sourcing and supply-chain roles.
+- Prioritize relevant business decision-makers.
+- Keep role relevance separate from employment verification.
+
+D. Duplicate management
+
+- Identify exact profile URL matches.
+- Normalize profile URLs before comparison.
+- Avoid merging different people based only on similar names.
+- Preserve original evidence and research history.
+
+E. Manual review
+
+- Provide clear review decisions.
+- Retain automated suggestions and reviewer decisions separately.
+- Record review notes and timestamps.
+- Maintain an auditable review history.
+
+F. Communication preparation
+
+- Prepare approved candidate records for future communication workflows.
+- Verify email information before use.
+- Maintain communication history.
+- Do not send communications automatically without an approved workflow.
+
+11. FUTURE DEVELOPMENT SEQUENCE
+--------------------------------
+
+Proposed development sequence:
+
+Step 1: Complete project documentation.
+
+Step 2: Finalize candidate filtering rules.
+
+Step 3: Finalize identity verification rules.
+
+Step 4: Finalize employment classification rules.
+
+Step 5: Finalize duplicate detection and consolidation rules.
+
+Step 6: Review manual candidate approval workflow.
+
+Step 7: Verify the standalone prototype through testing.
+
+Step 8: Prepare Buyer Discovery Lab integration design.
+
+Step 9: Review and approve integration design.
+
+Step 10: Begin integration on a separate feature branch.
+
+12. PROJECT BOUNDARIES
+---------------------
+
+Until integration is approved:
+
+- Keep the standalone Phase 3 project independent.
+- Do not modify Buyer Discovery Lab Phase 1.
+- Do not modify Buyer Discovery Lab Phase 2.
+- Do not change Gosom integration.
+- Do not introduce unapproved database migrations.
+- Do not delete original research evidence.
+- Do not expose private candidate records or credentials in GitHub.
+
+13. IMPORTANT DEVELOPMENT PRINCIPLE
+------------------------------------
+
+The final candidate list must be evidence-based.
+
+A person should not be marked as a current employee, former employee,
+or verified decision-maker without sufficient supporting information.
+
+Uncertain information must remain identifiable as requiring review.
+
+END OF DOCUMENT
+============================================================

@@ -1,0 +1,253 @@
+
+LINKEDIN DECISION MAKER DISCOVERY
+PHASE 3 DATABASE STRUCTURE DOCUMENT
+============================================================
+
+1. DATABASE OVERVIEW
+--------------------
+
+The Phase 3 prototype uses SQLite as its local database.
+
+The database stores:
+- Target companies.
+- Company discovery runs.
+- Potential decision-makers and professional profiles.
+- Employment history.
+- Research evidence.
+- Communication history.
+
+The database contains six main tables:
+
+1. companies
+2. phase3_company_runs
+3. contacts
+4. employment_history
+5. contact_evidence
+6. communication_history
+
+This document describes the current database schema.
+It does not describe a proposed future schema.
+
+2. TABLE: companies
+-------------------
+
+Purpose:
+Stores the target companies selected for decision-maker discovery.
+
+Primary key:
+- company_id
+
+Important fields:
+- company_name: Unique target company name.
+- website: Company website.
+- domain: Company domain.
+- country: Company country.
+- created_at: Record creation timestamp.
+- updated_at: Last update timestamp.
+
+Relationship:
+One company can have multiple discovery runs.
+
+3. TABLE: phase3_company_runs
+-----------------------------
+
+Purpose:
+Stores individual discovery runs performed for a target company.
+
+Primary key:
+- run_id
+
+Foreign key:
+- company_id references companies.company_id.
+
+Important fields:
+- run_key: Unique identifier for a discovery run.
+- run_type: Type of discovery activity.
+- status: PENDING, IN_PROGRESS, REVIEW_REQUIRED, COMPLETED, FAILED.
+- review_status: NOT_STARTED, IN_PROGRESS, COMPLETED.
+- apify_status: Apify execution status.
+- xray_status: X-Ray research status.
+- started_at: Run start time.
+- completed_at: Run completion time.
+- total_profiles: Total profiles discovered.
+- primary_count: Primary category count.
+- additional_count: Additional category count.
+- notes: Run-related notes.
+- created_at and updated_at: Timestamps.
+
+Relationship:
+One company can have multiple runs.
+One run can be associated with multiple evidence records.
+
+4. TABLE: contacts
+------------------
+
+Purpose:
+Stores discovered people and their professional profile information.
+
+Primary key:
+- contact_id
+
+Important fields:
+- person_name: Person's name.
+- linkedin_url: Professional profile URL.
+- linkedin_url_normalized: Normalized unique profile URL.
+- headline: Professional headline.
+- location: Person's location.
+- current_company: Recorded current company.
+- communication_category: PRIMARY, ADDITIONAL, UNCLASSIFIED.
+- target_company_relationship: CURRENT, FORMER, MENTIONED, UNKNOWN, UNRELATED.
+- role_relevance_score: Relevance score.
+- matched_role_keywords: Keywords matching the target roles.
+- employment_verification: Employment verification information.
+- identity_verification: VERIFIED, UNVERIFIED, NEEDS_REVIEW.
+- review_status: Manual review status.
+- email: Email address, if available.
+- email_verification_status: Email verification information.
+- first_discovered_at: First discovery timestamp.
+- last_updated_at: Last update timestamp.
+
+Relationship:
+One contact can have multiple employment history records.
+One contact can have multiple evidence records.
+One contact can have multiple communication history records.
+
+5. TABLE: employment_history
+----------------------------
+
+Purpose:
+Stores employment records associated with discovered contacts.
+
+Primary key:
+- employment_id
+
+Foreign key:
+- contact_id references contacts.contact_id.
+
+Important fields:
+- company_name: Employer name.
+- job_title: Employment title.
+- employment_start: Employment start date.
+- employment_end: Employment end date.
+- employment_status: CURRENT, FORMER, UNKNOWN.
+- evidence_text: Employment-related supporting information.
+- source_label: Origin of the employment information.
+- created_at and updated_at: Timestamps.
+
+Relationship:
+Each employment record belongs to one contact.
+A contact can have multiple employment records.
+
+6. TABLE: contact_evidence
+--------------------------
+
+Purpose:
+Stores source information supporting discovered contact records.
+
+Primary key:
+- evidence_id
+
+Foreign keys:
+- contact_id references contacts.contact_id.
+- run_id references phase3_company_runs.run_id.
+
+Important fields:
+- provider: Research provider.
+- evidence_type: Type of evidence.
+- source_url: Source URL.
+- search_query: Query used to discover the information.
+- evidence_text: Extracted supporting text.
+- raw_record_json: Original research record.
+- record_fingerprint: Unique record fingerprint.
+- collected_at: Collection timestamp.
+- created_at: Record creation timestamp.
+
+Relationship:
+Each evidence record belongs to one contact.
+Evidence can optionally be associated with a discovery run.
+If a run is deleted, its evidence record remains but run_id becomes NULL.
+
+7. TABLE: communication_history
+--------------------------------
+
+Purpose:
+Stores communication activities associated with discovered contacts.
+
+Primary key:
+- communication_id
+
+Foreign key:
+- contact_id references contacts.contact_id.
+
+Important fields:
+- channel: Communication channel.
+- communication_type: Type of communication.
+- status: Communication status.
+- subject: Communication subject.
+- message_summary: Message summary.
+- sent_at: Sending timestamp.
+- response_at: Response timestamp.
+- follow_up_at: Follow-up timestamp.
+- notes: Communication notes.
+- created_at and updated_at: Timestamps.
+
+Relationship:
+One contact can have multiple communication records.
+
+8. DATABASE RELATIONSHIP SUMMARY
+--------------------------------
+
+companies
+    |
+    | One-to-many
+    |
+phase3_company_runs
+    |
+    | One-to-many evidence records
+    |
+contact_evidence
+    |
+    | Each evidence record also belongs to a contact
+    |
+contacts
+    |
+    | One-to-many
+    |
+    +---- employment_history
+    |
+    +---- contact_evidence
+    |
+    +---- communication_history
+
+Additional relationship:
+companies.company_id is referenced by phase3_company_runs.company_id.
+
+9. DATA INTEGRITY RULES
+-----------------------
+
+- Company names are unique without case sensitivity.
+- Each discovery run has a unique run_key.
+- Each contact has a unique normalized LinkedIn URL.
+- Each evidence record has a unique record_fingerprint.
+- Employment records have a uniqueness constraint across contact,
+  company, job title, start date and end date.
+- Foreign key relationships maintain database consistency.
+- Deleting a contact cascades to its employment history,
+  evidence and communication history.
+- Deleting a discovery run sets the associated evidence run_id to NULL.
+
+10. IMPORTANT NOTES
+-------------------
+
+This document describes the current standalone Phase 3 prototype.
+
+It does not authorize changes to the Buyer Discovery Lab database.
+
+Any future integration must first inspect the existing application models,
+database migrations and relationships.
+
+Schema modifications must be reviewed, explicitly approved,
+and implemented through controlled migrations.
+
+END OF DOCUMENT
+============================================================

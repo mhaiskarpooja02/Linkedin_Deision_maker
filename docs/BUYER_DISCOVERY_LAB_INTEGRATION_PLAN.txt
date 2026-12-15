@@ -1,0 +1,408 @@
+
+LINKEDIN DECISION MAKER DISCOVERY
+BUYER DISCOVERY LAB INTEGRATION PLAN
+============================================================
+
+1. PURPOSE
+----------
+
+This document defines the proposed integration approach for connecting
+the standalone Phase 3 LinkedIn Decision Maker Discovery prototype
+with the main Buyer Discovery Lab application.
+
+The objective is to reuse the research, candidate verification,
+consolidation and decision-maker discovery capabilities within
+Buyer Discovery Lab.
+
+This document is a planning specification only.
+
+No integration code, database migration or production workflow
+change is authorized by this document.
+
+2. CURRENT PROJECT SEPARATION
+-----------------------------
+
+There are two separate projects:
+
+A. Buyer Discovery Lab
+
+Main application responsible for:
+
+- Gosom CSV import.
+- Phase 1 website and email validation.
+- Phase 2 company verification.
+- Manual Phase 2 company approval.
+- Approved company records.
+- Existing decision-maker workflow foundation.
+
+B. Standalone LinkedIn Decision Maker Discovery
+
+Prototype responsible for:
+
+- Company-based candidate research.
+- Apify research data processing.
+- Search engine X-Ray research.
+- Candidate consolidation.
+- SQLite storage.
+- Employment history.
+- Evidence storage.
+- Candidate review dashboard.
+
+The standalone prototype must remain independent until
+integration is reviewed and approved.
+
+3. INTEGRATION ENTRY POINT
+--------------------------
+
+The intended source of companies for Phase 3 is the final
+Phase 2 APPROVED company dataset in Buyer Discovery Lab.
+
+Only companies approved through the existing Phase 2 workflow
+should become eligible for decision-maker discovery.
+
+The integration must use the actual approved company records
+and their existing identifiers.
+
+It must not create duplicate company records unnecessarily.
+
+4. PROPOSED END-TO-END WORKFLOW
+-------------------------------
+
+Step 1:
+Gosom CSV import into Buyer Discovery Lab.
+
+Step 2:
+Phase 1 website and email validation.
+
+Step 3:
+Phase 2 company research and verification.
+
+Step 4:
+Manual Phase 2 approval.
+
+Step 5:
+Approved company becomes eligible for Phase 3 discovery.
+
+Step 6:
+Phase 3 research collects candidate profiles.
+
+Step 7:
+Candidate records are consolidated.
+
+Step 8:
+Identity verification is performed.
+
+Step 9:
+Employment relationship is evaluated.
+
+Step 10:
+Duplicate profiles are identified and resolved.
+
+Step 11:
+Role relevance is evaluated.
+
+Step 12:
+Eligible candidates are presented for review.
+
+Step 13:
+Approved candidate records become available for future
+communication workflows.
+
+5. DATA HANDOFF REQUIREMENTS
+----------------------------
+
+The handoff from Buyer Discovery Lab to Phase 3 should contain
+only the required company information.
+
+Proposed company data:
+
+- Buyer Discovery Lab company identifier.
+- Company name.
+- Website.
+- Domain.
+- Country.
+- City, if available.
+- Existing dataset or product context, if required.
+- Phase 2 approval status.
+- Approval timestamp.
+
+The actual fields must be mapped after inspecting the current
+Buyer Discovery Lab database models.
+
+The original company identifier should be retained for traceability.
+
+6. PHASE 3 PROCESSING
+--------------------
+
+For each approved company:
+
+A. Company registration
+
+Identify or register the target company without creating duplicates.
+
+B. Discovery run
+
+Create a traceable discovery run.
+
+C. Candidate research
+
+Use approved and permitted public research sources.
+
+D. Data consolidation
+
+Combine source records and retain their provenance.
+
+E. Identity verification
+
+Determine whether the discovered profile belongs to the intended person.
+
+F. Employment verification
+
+Determine whether the candidate is a current employee, former
+employee, unknown, mentioned or unrelated.
+
+G. Duplicate detection
+
+Identify duplicate profiles and preserve their source evidence.
+
+H. Role relevance
+
+Evaluate procurement, purchasing, import, sourcing and supply-chain
+responsibilities.
+
+I. Manual review
+
+Allow uncertain records to be reviewed before final inclusion.
+
+7. PROPOSED INTEGRATION DATA MODEL
+----------------------------------
+
+The standalone prototype currently uses these six tables:
+
+- companies
+- phase3_company_runs
+- contacts
+- employment_history
+- contact_evidence
+- communication_history
+
+During integration, inspect the existing Buyer Discovery Lab models
+and migrations before deciding which structures can be reused.
+
+Possible integration approaches:
+
+Option A:
+Reuse existing Buyer Discovery Lab company and decision-maker tables,
+adding only missing functionality through reviewed migrations.
+
+Option B:
+Adapt selected standalone Phase 3 services and models to the
+existing Buyer Discovery Lab architecture.
+
+Option C:
+Maintain a separately managed Phase 3 data component with
+controlled references to approved Buyer Discovery Lab companies.
+
+The final approach must be selected after a schema and code audit.
+
+Do not assume that copying the standalone SQLite database into
+Buyer Discovery Lab is appropriate.
+
+8. PROPOSED SERVICE COMPONENTS
+------------------------------
+
+The future integrated architecture may include:
+
+- Company eligibility service.
+- Candidate discovery service.
+- Source evidence collection service.
+- Candidate consolidation service.
+- Identity verification service.
+- Employment classification service.
+- Duplicate detection service.
+- Role relevance evaluation service.
+- Final candidate eligibility service.
+- Manual review service.
+- Candidate export service.
+- Communication preparation service.
+
+Each component should have a clearly defined input and output.
+
+Services should communicate through controlled data handoffs.
+
+9. FINAL CANDIDATE ELIGIBILITY
+------------------------------
+
+The integrated system should include candidates in the final
+verified employee results only when:
+
+- The source company is Phase 2 APPROVED.
+- Candidate identity is VERIFIED.
+- Employment relationship is CURRENT or FORMER.
+- Evidence is sufficiently supported.
+- No unresolved material conflict exists.
+- The candidate is not an unresolved duplicate.
+
+Role relevance should be separately displayed and used to
+prioritize business decision-makers.
+
+The filtering rules must be centralized so that dashboard views,
+counts, exports and communication queues remain consistent.
+
+10. USER INTERFACE INTEGRATION
+------------------------------
+
+The future Buyer Discovery Lab interface may provide:
+
+- Approved companies eligible for Phase 3.
+- Discovery run status.
+- Candidate discovery counts.
+- Current employee results.
+- Former employee results.
+- Candidates requiring review.
+- Verified decision-maker details.
+- Employment history and source evidence.
+- Manual approval and rejection controls.
+- Candidate export functionality.
+
+The existing Phase 1 and Phase 2 workflows must remain unchanged.
+
+The interface design must be reviewed before implementation.
+
+11. COMMUNICATION WORKFLOW
+--------------------------
+
+Communication is a later development stage.
+
+Potential future capabilities:
+
+- Approved candidate email preparation.
+- Email verification.
+- LinkedIn profile reference.
+- Personalized outreach draft preparation.
+- Communication history.
+- Follow-up scheduling.
+- Response tracking.
+
+Communication must remain controlled by the user.
+
+No automatic messaging or outreach should be enabled without
+a separately approved workflow, permissions and compliance review.
+
+12. SECURITY AND DATA PROTECTION
+-------------------------------
+
+- Do not commit populated contact databases to GitHub.
+- Do not expose API tokens or credentials.
+- Do not use private LinkedIn session cookies.
+- Respect applicable website terms and data protection requirements.
+- Retain evidence provenance.
+- Restrict access to personal contact information.
+- Use appropriate backups and access controls.
+- Avoid unnecessary collection or retention of personal information.
+
+13. INTEGRATION DEVELOPMENT SEQUENCE
+------------------------------------
+
+Phase A: Documentation and specification
+
+- Complete standalone project documentation.
+- Finalize candidate filtering rules.
+- Finalize identity and employment verification rules.
+- Finalize duplicate detection rules.
+- Review integration architecture.
+
+Phase B: Main application audit
+
+- Inspect Buyer Discovery Lab source code.
+- Inspect existing company models.
+- Inspect existing decision-maker models.
+- Inspect current migrations.
+- Identify reusable services.
+- Map company identifiers and status fields.
+- Prepare a database compatibility report.
+
+Phase C: Technical design
+
+- Select integration architecture.
+- Define service interfaces.
+- Define database changes, if required.
+- Define backup and rollback approach.
+- Define testing requirements.
+
+Phase D: Controlled implementation
+
+- Create a separate feature branch.
+- Implement approved changes only.
+- Preserve existing company records and evidence.
+- Do not alter Phase 1, Phase 2 or Gosom behavior.
+- Run regression tests.
+
+Phase E: Validation
+
+- Verify approved company handoff.
+- Verify candidate discovery.
+- Verify employment classification.
+- Verify duplicate handling.
+- Verify manual review.
+- Verify dashboard and export consistency.
+- Verify existing Buyer Discovery Lab functionality.
+
+Phase F: User approval and rollout
+
+- Present test results.
+- Review changes with the project owner.
+- Obtain explicit approval.
+- Merge only after successful validation.
+
+14. TESTING REQUIREMENTS
+------------------------
+
+Integration tests must verify:
+
+- Only Phase 2 APPROVED companies enter Phase 3.
+- Duplicate company registration is prevented.
+- Candidate evidence remains traceable.
+- Identity classification is correct.
+- Current and former employment are distinguished.
+- Unknown candidates remain available for review.
+- Unrelated candidates are retained in appropriate history.
+- Duplicate profiles are handled safely.
+- Candidate counts match dashboard and export results.
+- Communication workflows use only approved candidates.
+- Phase 1 functionality remains unchanged.
+- Phase 2 functionality remains unchanged.
+- Gosom integration remains unchanged.
+- Existing database records are preserved.
+
+15. CHANGE MANAGEMENT
+--------------------
+
+All integration development must follow these controls:
+
+- Use a separate feature branch.
+- Do not modify the main branch directly during development.
+- Back up the database before approved migrations.
+- Use explicit migration scripts.
+- Never silently create or alter production tables on startup.
+- Preserve existing records and evidence.
+- Maintain rollback instructions.
+- Review complete file changes before committing.
+- Keep the standalone prototype available as a reference.
+
+16. CURRENT APPROVAL STATUS
+---------------------------
+
+This integration plan is a proposal.
+
+The standalone Phase 3 prototype has not yet been approved
+for integration into Buyer Discovery Lab.
+
+The next required activity is to review this document together,
+inspect the actual Buyer Discovery Lab architecture and confirm
+the final integration approach.
+
+No implementation should begin before explicit approval.
+
+END OF DOCUMENT
+============================================================

@@ -1,0 +1,451 @@
+
+LINKEDIN DECISION MAKER DISCOVERY
+CANDIDATE FILTERING AND VERIFICATION LOGIC
+============================================================
+
+1. PURPOSE
+----------
+
+This document defines the proposed filtering, identity verification,
+employment classification, duplicate detection and decision-maker
+shortlisting rules for the standalone Phase 3 prototype.
+
+The objective is to produce a reliable list of relevant people
+associated with a target company.
+
+Filtering must be evidence-based.
+
+A profile must not be treated as verified merely because its name
+appears in a search result or its LinkedIn URL is available.
+
+These rules are a specification for future implementation.
+They do not represent completed automated functionality.
+
+2. OVERALL WORKFLOW
+-------------------
+
+The proposed workflow is:
+
+1. Receive a target company approved by Buyer Discovery Lab Phase 2.
+2. Start Phase 3 discovery for that company.
+3. Collect candidate profiles from permitted research sources.
+4. Consolidate candidate records.
+5. Normalize names and professional profile URLs.
+6. Detect possible duplicate profiles.
+7. Verify candidate identity.
+8. Collect employment information.
+9. Evaluate employment evidence.
+10. Classify the relationship with the target company.
+11. Evaluate role relevance.
+12. Apply final eligibility rules.
+13. Send uncertain records for manual review.
+14. Display eligible candidates in the final results.
+
+3. SEPARATE VERIFICATION DIMENSIONS
+-----------------------------------
+
+Identity, employment, evidence quality and contact review must remain
+separate dimensions.
+
+A. Identity status
+
+- VERIFIED
+- NEEDS_REVIEW
+- UNVERIFIED
+
+B. Employment relationship
+
+- CURRENT
+- FORMER
+- UNKNOWN
+- UNRELATED
+- MENTIONED
+
+C. Evidence assessment
+
+- SUPPORTED
+- CONFLICTING
+- INSUFFICIENT
+
+D. Contact review status
+
+- NOT_STARTED
+- IN_PROGRESS
+- APPROVED
+- REJECTED
+- NEEDS_REVIEW
+- COMPLETED
+
+These are conceptual workflow states.
+
+The existing database does not currently contain all these exact
+values in separate columns. Any schema change must be designed and
+approved separately.
+
+4. IDENTITY VERIFICATION
+------------------------
+
+Purpose:
+
+Confirm that the discovered profile belongs to the intended person.
+
+Identity verification should consider:
+
+- Person name.
+- Professional profile URL.
+- Profile headline.
+- Employment history.
+- Company association.
+- Location, where useful.
+- Supporting public source information.
+
+VERIFIED:
+
+Use only when the available evidence sufficiently supports that the
+profile belongs to the intended person.
+
+NEEDS_REVIEW:
+
+Use when the profile identity is plausible but important details
+are uncertain or conflicting.
+
+UNVERIFIED:
+
+Use when there is insufficient information to establish identity.
+
+Important rules:
+
+- A name match alone is not sufficient.
+- Similar names must not automatically be merged.
+- An ambiguous profile URL must not be treated as proof.
+- Different people with similar names must remain separate.
+- Identity uncertainty must be preserved for manual review.
+
+5. EMPLOYMENT CLASSIFICATION
+----------------------------
+
+The target company employment relationship must be evaluated
+separately from the person's current employer.
+
+A. CURRENT EMPLOYEE
+
+Classify as CURRENT only when credible evidence supports an ongoing
+employment relationship with the target company.
+
+Evidence may include:
+
+- A reliable public professional profile showing an ongoing role.
+- A current company team or leadership page.
+- Other credible and attributable first-party information.
+
+There must be no material unresolved conflict.
+
+B. FORMER EMPLOYEE
+
+Classify as FORMER when credible evidence establishes a past
+employment relationship with the target company and supports that
+the employment has ended.
+
+Evidence may include:
+
+- A professional profile with a clear historical role and end date.
+- Credible company or professional history information.
+- Other attributable sources supporting past employment.
+
+C. UNKNOWN
+
+Use UNKNOWN when:
+
+- Employment dates are missing.
+- Only a search snippet is available.
+- The source does not clearly establish the relationship.
+- Current versus former status cannot be determined.
+- Important evidence conflicts.
+
+D. UNRELATED
+
+Use UNRELATED when review establishes that the candidate belongs
+to a different person or has no relevant employment connection
+with the target company.
+
+E. MENTIONED
+
+Use MENTIONED when a person is named in material associated with
+the company but an employment relationship is not established.
+
+IMPORTANT CLASSIFICATION RULES
+
+- An empty employment end date alone does not prove CURRENT.
+- A current employer elsewhere does not erase past target-company
+  employment.
+- A past role does not establish current employment.
+- A search result snippet alone cannot establish a final classification.
+- Do not invent missing dates or employment titles.
+- Preserve partial and uncertain dates accurately.
+- Record conflicting evidence for manual review.
+
+6. EVIDENCE QUALITY
+-------------------
+
+Evidence must be evaluated by source quality, relevance and clarity.
+
+HIGH QUALITY
+
+Examples:
+
+- Target company official team or leadership pages.
+- Clearly attributable public professional profiles.
+- Credible first-party company information.
+- Sources showing identifiable person, company and role information.
+
+MEDIUM QUALITY
+
+Examples:
+
+- Reputable public directories.
+- Professional information sources with incomplete employment details.
+- Credible secondary sources with partial information.
+
+LOW QUALITY
+
+Examples:
+
+- Search engine snippets without accessible supporting pages.
+- Name-only mentions.
+- Ambiguous profile URLs.
+- Incomplete scraped fragments.
+- Unattributed statements.
+
+Rules:
+
+- Low-quality evidence alone must not establish CURRENT or FORMER.
+- Evidence must be attributable to the relevant person.
+- Source URLs and collection information should be retained.
+- Conflicting sources must not be silently discarded.
+- Original evidence should remain available for review.
+
+7. ROLE RELEVANCE
+-----------------
+
+Employment relationship and job relevance are different decisions.
+
+The candidate may be a verified employee but not a relevant
+purchasing decision-maker.
+
+HIGH RELEVANCE
+
+Examples:
+
+- Head of Procurement.
+- Procurement Manager.
+- Purchasing Manager.
+- Head of Import.
+- Import Manager.
+- Strategic Sourcing Manager.
+- Supply Chain Director.
+- Category Manager.
+- Purchasing Director.
+
+MEDIUM RELEVANCE
+
+Examples:
+
+- Supply Chain Specialist.
+- Import Executive.
+- Sourcing Executive.
+- Procurement Specialist.
+- Operations Manager.
+- Commercial Manager.
+
+LOW OR UNCLEAR RELEVANCE
+
+Examples:
+
+- Roles without purchasing or sourcing responsibility.
+- Unrelated technical positions.
+- Administrative roles without relevant decision-making authority.
+- Roles where responsibilities are unclear.
+
+Role titles are indicators, not proof of purchasing authority.
+
+Relevance should be supported by the available role information.
+
+8. DUPLICATE DETECTION
+----------------------
+
+Duplicate detection must prevent the same person from appearing
+multiple times while preserving all original evidence.
+
+Recommended matching order:
+
+1. Exact normalized LinkedIn profile URL.
+2. Reliable provider-specific profile identifier.
+3. Exact normalized name plus corroborating attributes.
+4. Fuzzy name similarity for manual review only.
+
+URL normalization should:
+
+- Remove irrelevant tracking parameters.
+- Standardize URL formatting.
+- Preserve the underlying profile identifier.
+- Avoid changing the identity represented by the URL.
+
+Rules:
+
+- Same name with different profile URLs must not automatically merge.
+- Fuzzy name matching must create a review suggestion, not an automatic merge.
+- Evidence from all source records must be retained.
+- Merging must be auditable and reversible.
+- Original source records must not be deleted.
+
+9. FINAL CANDIDATE ELIGIBILITY
+------------------------------
+
+A candidate qualifies for the final verified employee results
+only when all required conditions are met:
+
+1. The target company is approved for Phase 3 discovery.
+2. Candidate identity is VERIFIED.
+3. Employment relationship is CURRENT or FORMER.
+4. Evidence assessment is SUPPORTED.
+5. No material unresolved evidence conflict exists.
+6. The candidate is not an unresolved duplicate.
+7. The employment connection is attributable to the target company.
+
+Role relevance should be displayed separately so users can prioritize
+purchasing and procurement decision-makers.
+
+A verified employee with low role relevance may remain in the employee
+record set but should not automatically be treated as a priority buyer.
+
+10. MANUAL REVIEW
+-----------------
+
+Candidates requiring manual review include:
+
+- Identity NEEDS_REVIEW.
+- Employment UNKNOWN.
+- Conflicting employment dates.
+- Uncertain current or former status.
+- Low-quality or incomplete evidence.
+- Possible duplicate identities.
+- Unclear job responsibilities.
+
+Manual review decisions should preserve:
+
+- Original automated classification.
+- Final reviewer decision.
+- Review notes.
+- Reviewer identity, where available.
+- Review timestamp.
+- Supporting evidence.
+
+A manual override must not erase the original automated assessment.
+
+11. DATA RETENTION AND AUDITABILITY
+----------------------------------
+
+The system must preserve:
+
+- Original research records.
+- Source URLs.
+- Evidence text.
+- Collection timestamps.
+- Employment history.
+- Classification changes.
+- Review decisions.
+- Duplicate-resolution history.
+
+Rejected or unrelated candidates should be retained in an archive
+or historical record rather than silently deleted.
+
+12. FILTERING CONSISTENCY
+-------------------------
+
+The same central eligibility rules should be used by:
+
+- Final candidate dashboard.
+- Candidate counts.
+- Approved candidate lists.
+- CSV and Excel exports.
+- Future communication queues.
+
+The dashboard and exports must not use conflicting filtering logic.
+
+13. CURRENT DATABASE CONSIDERATIONS
+-----------------------------------
+
+The existing contacts table includes:
+
+- target_company_relationship
+- identity_verification
+- employment_verification
+- review_status
+- role_relevance_score
+
+The employment_history table includes:
+
+- employment_status
+- employment_start
+- employment_end
+- evidence_text
+- source_label
+
+The contact_evidence table stores source and research evidence.
+
+These fields provide part of the foundation for the proposed rules.
+
+However, the current schema does not provide every separate
+evidence assessment, review audit and duplicate-resolution state
+described in this document.
+
+Any additional fields or tables must be proposed after reviewing
+the actual application code and database requirements.
+
+14. IMPLEMENTATION TEST REQUIREMENTS
+-----------------------------------
+
+Before implementation is accepted, test:
+
+- Clearly verified current employee.
+- Clearly verified former employee.
+- Unknown employment relationship.
+- Unrelated candidate.
+- Mentioned person without employment proof.
+- Conflicting employment information.
+- Identity mismatch.
+- Same person with duplicate profile URLs.
+- Same name belonging to different people.
+- Tracking parameters in profile URLs.
+- Missing employment end date.
+- Candidate with current employment elsewhere and past target-company role.
+- Low-quality evidence.
+- Approved and rejected manual review decisions.
+- Dashboard and export consistency.
+- Preservation of original evidence.
+
+15. IMPORTANT IMPLEMENTATION RESTRICTIONS
+-----------------------------------------
+
+- Do not delete uncertain candidates.
+- Do not invent employment dates.
+- Do not invent profile URLs or email addresses.
+- Do not claim a person is a verified buyer based only on job title.
+- Do not treat a LinkedIn URL as proof of identity.
+- Do not make paid research calls without explicit approval.
+- Do not use private LinkedIn cookies or session credentials.
+- Do not modify Buyer Discovery Lab Phase 1, Phase 2 or Gosom.
+- Do not implement database migrations without review and approval.
+
+16. ACCEPTANCE PRINCIPLE
+-----------------------
+
+The final results must prioritize accuracy over quantity.
+
+A smaller list of well-supported candidates is preferable to a large
+list of unverified names.
+
+Every final candidate should have a traceable reason for inclusion.
+
+END OF DOCUMENT
+============================================================
